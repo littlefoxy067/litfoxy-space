@@ -19,13 +19,10 @@ nav{display:flex;gap:22px;color:#aeb9d9;font-weight:600}nav a:hover{color:#fff}
 h1{font-size:clamp(44px,7vw,92px);line-height:.95;margin:14px 0}h1 span{background:linear-gradient(90deg,#ff7a18,#ffc24d,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:#b9c3e2;font-size:19px;line-height:1.6;max-width:620px}
 .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}.btn{padding:14px 22px;border-radius:999px;font-weight:800;background:linear-gradient(90deg,#ff7a18,#ff9f2e);color:#161006}.btn.ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.18)}
-.foxwrap{position:relative;text-align:center;min-height:min(480px,88vw)}
-#fox3d{position:relative;width:min(520px,92vw);aspect-ratio:1;margin:auto;cursor:grab;touch-action:pan-y;border-radius:50%}
-#fox3d:active{cursor:grabbing}
-#fox3d canvas{display:block;width:100%;height:100%}
-#fox3d .fallback{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 30px 60px rgba(255,122,24,.35));transition:opacity .5s}
-#fox3d.live .fallback{opacity:0;pointer-events:none}
-.foxhint{display:inline-block;margin-top:2px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#c7d2f2;font-size:13px;font-weight:700;backdrop-filter:blur(10px)}
+.foxwrap{position:relative;text-align:center}.foxwrap img{width:min(430px,85vw);filter:drop-shadow(0 30px 60px rgba(255,122,24,.35))}
+.orbit{position:absolute;inset:6% 2%;border:1px dashed rgba(255,255,255,.18);border-radius:50%;animation:spin 36s linear infinite}
+.orbit i{position:absolute;width:12px;height:12px;border-radius:50%;background:#22d3ee;top:4%;left:50%}.orbit i:nth-child(2){background:#ff7a18;top:88%;left:12%}.orbit i:nth-child(3){background:#c084fc;top:55%;left:96%}
+@keyframes spin{to{transform:rotate(360deg)}}
 section{position:relative;padding:30px 6vw 70px}h2{font-size:clamp(30px,4vw,48px);margin:0 0 8px}.sub{color:#9fb0d8;margin-bottom:28px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .card{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:24px;backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 30px rgba(0,0,0,.22);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s,background .35s}
@@ -42,7 +39,7 @@ footer{position:relative;padding:34px 6vw;border-top:1px solid rgba(255,255,255,
 img{max-width:100%;height:auto}
 .grid{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
 .go,.card h3,.tag{overflow-wrap:anywhere}
-@media(max-width:1024px){.hero{gap:28px}nav{gap:16px}}
+@media(max-width:1024px){.hero{gap:28px}.foxwrap img{width:min(360px,80vw)}nav{gap:16px}}
 @media(max-width:820px){.hero{grid-template-columns:1fr}nav{display:none}.foxwrap{order:2}.card p{min-height:0}}
 @media(max-width:480px){header{padding:16px 5vw}.logo{letter-spacing:.08em}.hero{padding:3vh 5vw 5vh;gap:24px}.kicker{font-size:11px;letter-spacing:.14em}h1{font-size:clamp(38px,13vw,54px)}.hero p{font-size:17px}.cta{gap:10px}.btn{flex:1 1 150px;text-align:center;padding:13px 16px}section{padding:24px 5vw 54px}.grid{gap:14px}.card{padding:20px}.card h3{font-size:22px}footer{padding:28px 5vw}}
 </style></head><body><div class="glow"></div>
@@ -54,7 +51,7 @@ img{max-width:100%;height:auto}
 <h1>One fox.<br><span>Many dens.</span></h1>
 <p>FOXY TECH is a growing pack of tools — a WhatsApp bot, music, AI, lyric videos and downloads — all built, tested and shipped from one den.</p>
 <div class="cta"><a class="btn" href="#ecosystem">Explore the pack</a><a class="btn ghost" href="https://foxy.us.ci">Meet FOXY BOT</a></div>
-</div><div class="foxwrap"><div id="fox3d" role="img" aria-label="Interactive 3D FOXY TECH fox mascot with nine orbiting dens. Drag to rotate."><img class="fallback" src="/mascot.svg" alt="FOXY TECH fox mascot"></div><span class="foxhint">🦊 Drag the fox · tap him</span></div></div>
+</div><div class="foxwrap"><div class="orbit"><i></i><i></i><i></i></div><img src="/mascot.svg" alt="FOXY TECH fox mascot"></div></div>
 
 <section id="ecosystem"><h2>The ecosystem</h2><p class="sub">Live products, one home. Tap a den to jump in.</p>
 <div class="grid">
@@ -70,161 +67,4 @@ img{max-width:100%;height:auto}
 </div></section>
 </main>
 <footer><span>© 2026 FOXY TECH · litfoxy.space</span><span><a href="https://github.com/littlefoxy067">GitHub</a> · <a href="https://instagram.com/little_foxy067">Instagram</a></span></footer>
-<script type="module">
-const box=document.getElementById('fox3d');
-try{
- const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,2));
- box.appendChild(renderer.domElement);
- const scene=new THREE.Scene();
- const camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(0,.35,8.2);
- scene.add(new THREE.AmbientLight(0xbfd4ff,.85));
- const key=new THREE.DirectionalLight(0xffb066,2.6);key.position.set(3,5,5);scene.add(key);
- const rim=new THREE.PointLight(0x22d3ee,28,20);rim.position.set(-4,2,-3);scene.add(rim);
- const fill=new THREE.PointLight(0xff7a18,14,18);fill.position.set(3,-2,4);scene.add(fill);
- const mat=(c,r=.55,e=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:.05,emissive:e,emissiveIntensity:e?.9:0});
- const orange=mat(0xf97316,.58),deep=mat(0xea580c,.6),cream=mat(0xfff3d9,.72),dark=mat(0x141126,.38),navy=mat(0x172554,.34),teal=mat(0x0f766e,.66),tealDark=mat(0x115e59,.7),cyan=mat(0x22d3ee,.28,0x0891b2),innerEar=mat(0xc2410c,.62);
- const fox=new THREE.Group();scene.add(fox);
- const add=(geo,m,x=0,y=0,z=0,parent=fox)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);parent.add(o);return o};
- // Head built like the mascot: wide cheeks tapering to a pointed chin,
- // big triangular ears, a real protruding muzzle — not a round ball.
- const head=new THREE.Group();head.position.y=.58;fox.add(head);
- const cranium=add(new THREE.SphereGeometry(1,56,40),orange,0,.1,0,head);cranium.scale.set(1.04,.9,.88);
- for(const s of[-1,1]){
-  // Pointed cheek tufts sweeping down and out.
-  const tuft=add(new THREE.ConeGeometry(.36,.92,36),orange,s*.86,-.4,.14,head);
-  tuft.rotation.z=-s*2.38;tuft.scale.set(1,1,.52);
-  const tuftCream=add(new THREE.ConeGeometry(.24,.66,32),cream,s*.78,-.52,.34,head);
-  tuftCream.rotation.z=-s*2.38;tuftCream.scale.set(1,1,.42);
-  // Big triangular ears, flattened front-to-back, dark inner ear.
-  const ear=add(new THREE.ConeGeometry(.44,1.22,40),orange,s*.64,1.04,-.1,head);
-  ear.rotation.z=-s*.17;ear.scale.set(1,1,.46);
-  const inner=add(new THREE.ConeGeometry(.27,.84,32),innerEar,s*.61,.97,.1,head);
-  inner.rotation.z=-s*.17;inner.scale.set(1,1,.3);
-  const innerCream=add(new THREE.ConeGeometry(.14,.5,24),cream,s*.59,.86,.2,head);
-  innerCream.rotation.z=-s*.17;innerCream.scale.set(1,1,.24);
- }
- // Tapered jaw / pointed chin under the muzzle.
- const jaw=add(new THREE.ConeGeometry(.5,.64,40),cream,0,-.54,.2,head);
- jaw.rotation.z=Math.PI;jaw.scale.set(1.08,1,.72);
- // Protruding muzzle: cream lower, orange bridge, nose on the tip.
- const muzzle=add(new THREE.CapsuleGeometry(.27,.44,12,32),cream,0,-.36,.74,head);
- muzzle.rotation.x=Math.PI/2;muzzle.scale.set(1.22,1,.76);
- const bridge=add(new THREE.CapsuleGeometry(.2,.42,12,28),orange,0,-.15,.7,head);
- bridge.rotation.x=Math.PI/2;bridge.scale.set(.92,1,.68);
- const nose=add(new THREE.SphereGeometry(.15,28,20),dark,0,-.25,1.16,head);
- nose.scale.set(1.38,.82,.82);
- add(new THREE.SphereGeometry(.04,14,10),mat(0xffffff,.2,0xffffff),-.06,-.19,1.28,head);
- const mouth=add(new THREE.TorusGeometry(.17,.022,10,32,Math.PI),dark,0,-.44,1.04,head);
- mouth.rotation.z=Math.PI;
- const philtrum=add(new THREE.CylinderGeometry(.018,.018,.13,10),dark,0,-.4,1.1,head);
- for(const s of[-1,1]){
-  // Big oval eyes: navy outline, cyan iris, pupil, highlight, brow arc.
-  const eye=add(new THREE.SphereGeometry(.135,28,22),dark,s*.38,.14,.85,head);
-  eye.scale.set(.86,1.28,.52);
-  const iris=add(new THREE.SphereGeometry(.068,24,18),cyan,s*.38,.12,.93,head);
-  iris.scale.set(.8,1.22,.42);
-  const pupil=add(new THREE.SphereGeometry(.05,18,14),dark,s*.38,.13,.99,head);
-  pupil.scale.set(.8,1.25,.5);
-  add(new THREE.SphereGeometry(.03,12,10),mat(0xffffff,.15,0xffffff),s*.34,.22,1.02,head);
-  const brow=add(new THREE.TorusGeometry(.17,.032,10,28,Math.PI*.78),dark,s*.39,.42,.86,head);
-  brow.rotation.z=.34;
-  // Blush-free cream cheek patch blending into the muzzle.
-  const cheek=add(new THREE.SphereGeometry(.32,32,24),cream,s*.54,-.44,.48,head);
-  cheek.scale.set(1.05,.68,.55);cheek.rotation.z=s*.35;
- }
- // Headphones: navy band over the head, cups low on the cheeks, cyan rings.
- const band=add(new THREE.TorusGeometry(1.07,.09,18,72,Math.PI),navy,0,.2,-.04,head);
- band.rotation.x=.07;
- const bandStripe=add(new THREE.TorusGeometry(1.07,.034,12,40,.85),cyan,0,.2,.06,head);
- bandStripe.rotation.z=1.15;bandStripe.rotation.x=.07;
- for(const s of[-1,1]){
-  const cushion=add(new THREE.TorusGeometry(.28,.075,16,40),dark,s*.96,-.04,0,head);
-  cushion.rotation.y=Math.PI/2;
-  const cup=add(new THREE.CylinderGeometry(.37,.37,.26,40),navy,s*1.07,-.04,0,head);
-  cup.rotation.z=Math.PI/2;
-  const cap=add(new THREE.SphereGeometry(.36,36,24),navy,s*1.19,-.04,0,head);
-  cap.scale.set(.42,1,1);
-  const ring=add(new THREE.TorusGeometry(.24,.042,16,44),cyan,s*1.27,-.04,0,head);
-  ring.rotation.y=Math.PI/2;
- }
- // Hoodie body, smaller than the head, with collar, belly and zipper.
- const body=add(new THREE.CapsuleGeometry(.66,.62,14,36),teal,0,-1.06,0);body.scale.set(1,1,.8);
- const collar=add(new THREE.TorusGeometry(.44,.14,16,44),tealDark,0,-.5,.04);
- collar.rotation.x=Math.PI/2;collar.scale.set(1,.82,1);
- const belly=add(new THREE.SphereGeometry(.44,36,26),cream,0,-1.2,.42);belly.scale.set(.86,1.12,.42);
- add(new THREE.CylinderGeometry(.026,.026,.82,12),cyan,0,-1.08,.6);
- // Left arm down, right arm raised in a wave.
- const armL=add(new THREE.CapsuleGeometry(.19,.56,12,26),teal,-.8,-1.02,.14);armL.rotation.z=.58;
- add(new THREE.SphereGeometry(.215,26,20),orange,-1.04,-1.4,.3);
- const armR=add(new THREE.CapsuleGeometry(.19,.56,12,26),teal,.8,-.82,.14);armR.rotation.z=-1.05;
- add(new THREE.SphereGeometry(.215,26,20),orange,1.13,-.52,.3);
- for(const s of[-1,1]){
-  const leg=add(new THREE.CapsuleGeometry(.2,.24,10,24),tealDark,s*.34,-1.8,.08);
-  const foot=add(new THREE.SphereGeometry(.27,30,22),deep,s*.37,-2.04,.34);
-  foot.scale.set(1.12,.52,1.42);
- }
- // Bushy tail curving up behind, cream tip.
- const tailPts=[[.72,-1.58,-.46,.33],[1.1,-1.36,-.52,.39],[1.36,-.98,-.5,.37]];
- for(const[x,y,z,r]of tailPts)add(new THREE.SphereGeometry(r,32,24),orange,x,y,z);
- add(new THREE.SphereGeometry(.27,30,22),cream,1.47,-.68,-.46);
- // Nine orbiting dens, one per ecosystem card.
- const orbit=new THREE.Group();orbit.rotation.x=1.18;orbit.rotation.y=.25;scene.add(orbit);
- const ringMat=new THREE.MeshBasicMaterial({color:0x7dd3fc,transparent:true,opacity:.32});
- orbit.add(new THREE.Mesh(new THREE.TorusGeometry(2.18,.014,10,160),ringMat));
- const ring2=new THREE.Mesh(new THREE.TorusGeometry(2.42,.01,10,160),new THREE.MeshBasicMaterial({color:0xff9f2e,transparent:true,opacity:.24}));
- ring2.rotation.x=.42;orbit.add(ring2);
- const denColors=[0xff7a18,0x22d3ee,0xa855f7,0xffc24d,0x64748b,0x34d399,0xf472b6,0x1db954,0x818cf8];
- const dens=denColors.map((c,i)=>{
-  const a=i/9*Math.PI*2;
-  const d=new THREE.Mesh(new THREE.SphereGeometry(i? .085:.12,24,18),mat(c,.25,c));
-  d.position.set(Math.cos(a)*2.18,Math.sin(a)*2.18,0);orbit.add(d);return d;
- });
- // Starfield
- const starGeo=new THREE.BufferGeometry(),pts=[];
- for(let i=0;i<420;i++){const r=4.2+Math.random()*3,t=Math.random()*Math.PI*2,p=Math.acos(2*Math.random()-1);
-  pts.push(r*Math.sin(p)*Math.cos(t),r*Math.cos(p)*.72,r*Math.sin(p)*Math.sin(t)-2)}
- starGeo.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
- const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xbfe9ff,size:.035,transparent:true,opacity:.8}));
- scene.add(stars);
- const glow=new THREE.Mesh(new THREE.CircleGeometry(1.75,64),new THREE.MeshBasicMaterial({color:0xff7a18,transparent:true,opacity:.13}));
- glow.rotation.x=-Math.PI/2;glow.position.y=-2.02;scene.add(glow);
-
- let rotY=-.18,rotX=.03,tRotY=-.18,tRotX=.03,velY=0,dragging=false,lastX=0,lastY=0,downAt=0,moved=0,bounce=0,px=0,py=0,visible=true;
- box.addEventListener('pointerdown',e=>{dragging=true;moved=0;downAt=performance.now();lastX=e.clientX;lastY=e.clientY;box.setPointerCapture(e.pointerId)});
- box.addEventListener('pointermove',e=>{
-  const r=box.getBoundingClientRect();px=(e.clientX-r.left)/r.width*2-1;py=(e.clientY-r.top)/r.height*2-1;
-  if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
-  tRotY+=dx*.012;tRotX=Math.max(-.45,Math.min(.5,tRotX+dy*.008));velY=dx*.0012;
- });
- const release=()=>{if(!dragging)return;dragging=false;
-  if(moved<8&&performance.now()-downAt<350){bounce=1;tRotY+=Math.PI*2}};
- box.addEventListener('pointerup',release);box.addEventListener('pointercancel',release);
- const resize=()=>{const s=box.clientWidth;renderer.setSize(s,s,false);camera.aspect=1;camera.updateProjectionMatrix()};
- new ResizeObserver(resize).observe(box);resize();
- new IntersectionObserver(es=>visible=es[0].isIntersecting).observe(box);
- const clock=new THREE.Clock();let shown=false;
- renderer.setAnimationLoop(()=>{
-  if(!visible&&shown)return;
-  const t=clock.getElapsedTime();
-  if(!dragging&&!reduced){tRotY+=velY;velY*=.94}
-  rotY+=(tRotY-rotY)*.09;rotX+=(tRotX-rotX)*.09;
-  fox.rotation.set(rotX,rotY,Math.sin(t*1.4)*.025);
-  bounce=Math.max(0,bounce-.025);
-  const hop=Math.sin(bounce*Math.PI)*.42;
-  fox.position.y=(reduced?0:Math.sin(t*1.7)*.09)+hop;
-  const squash=1+Math.sin(bounce*Math.PI)*.07;fox.scale.set(squash,2-squash>0?1/Math.sqrt(squash):1,squash);
-  head.rotation.y+=((dragging?0:px*.28)-head.rotation.y)*.06;
-  head.rotation.x+=((dragging?0:py*.16)-head.rotation.x)*.06;
-  if(!reduced){orbit.rotation.z=t*.32;stars.rotation.y=t*.018;dens.forEach((d,i)=>{const s=1+Math.sin(t*2.4+i)*.22;d.scale.setScalar(s)})}
-  camera.position.x+=((dragging?0:px*.35)-camera.position.x)*.04;
-  camera.position.y+=((.35-(dragging?0:py*.25))-camera.position.y)*.04;
-  camera.lookAt(0,-.05,0);
-  renderer.render(scene,camera);
-  if(!shown){shown=true;box.classList.add('live')}
- });
-}catch(e){console.warn('FOXY 3D fallback',e)}
-</script>
 </body></html>
