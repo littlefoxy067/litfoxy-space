@@ -85,31 +85,91 @@ try{
  const rim=new THREE.PointLight(0x22d3ee,28,20);rim.position.set(-4,2,-3);scene.add(rim);
  const fill=new THREE.PointLight(0xff7a18,14,18);fill.position.set(3,-2,4);scene.add(fill);
  const mat=(c,r=.55,e=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:.05,emissive:e,emissiveIntensity:e?.9:0});
- const orange=mat(0xff7a18),deep=mat(0xe85d04),cream=mat(0xfff1d6,.7),dark=mat(0x171221,.35),teal=mat(0x0e7490,.65),cyan=mat(0x22d3ee,.3,0x0891b2);
+ const orange=mat(0xf97316,.58),deep=mat(0xea580c,.6),cream=mat(0xfff3d9,.72),dark=mat(0x141126,.38),navy=mat(0x172554,.34),teal=mat(0x0f766e,.66),tealDark=mat(0x115e59,.7),cyan=mat(0x22d3ee,.28,0x0891b2),innerEar=mat(0xc2410c,.62);
  const fox=new THREE.Group();scene.add(fox);
  const add=(geo,m,x=0,y=0,z=0,parent=fox)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);parent.add(o);return o};
- const head=add(new THREE.SphereGeometry(1,48,36),orange,0,.62,0);head.scale.set(1,.93,.9);
- const muzzle=add(new THREE.ConeGeometry(.48,.85,32),cream,0,.32,.78);muzzle.rotation.x=Math.PI/2;muzzle.scale.set(1.15,1,.72);
- add(new THREE.SphereGeometry(.13,24,18),dark,0,.42,1.18);
+ // Head built like the mascot: wide cheeks tapering to a pointed chin,
+ // big triangular ears, a real protruding muzzle — not a round ball.
+ const head=new THREE.Group();head.position.y=.58;fox.add(head);
+ const cranium=add(new THREE.SphereGeometry(1,56,40),orange,0,.1,0,head);cranium.scale.set(1.04,.9,.88);
  for(const s of[-1,1]){
-  const ear=add(new THREE.ConeGeometry(.36,.95,32),orange,s*.58,1.48,-.05);ear.rotation.z=-s*.24;
-  const inner=add(new THREE.ConeGeometry(.19,.58,24),cream,s*.55,1.44,.14);inner.rotation.z=-s*.24;
-  const eye=add(new THREE.SphereGeometry(.105,24,18),dark,s*.36,.78,.84);
-  add(new THREE.SphereGeometry(.035,12,10),mat(0xffffff,.2,0xffffff),s*.33,.83,.93);
-  const cheek=add(new THREE.SphereGeometry(.3,28,20),cream,s*.62,.28,.62);cheek.scale.set(1,.72,.55);
-  const cup=add(new THREE.CylinderGeometry(.34,.34,.22,36),dark,s*1.03,.62,0);cup.rotation.z=Math.PI/2;
-  const ring=add(new THREE.TorusGeometry(.25,.045,16,40),cyan,s*1.16,.62,0);ring.rotation.y=Math.PI/2;
+  // Pointed cheek tufts sweeping down and out.
+  const tuft=add(new THREE.ConeGeometry(.36,.92,36),orange,s*.86,-.4,.14,head);
+  tuft.rotation.z=-s*2.38;tuft.scale.set(1,1,.52);
+  const tuftCream=add(new THREE.ConeGeometry(.24,.66,32),cream,s*.78,-.52,.34,head);
+  tuftCream.rotation.z=-s*2.38;tuftCream.scale.set(1,1,.42);
+  // Big triangular ears, flattened front-to-back, dark inner ear.
+  const ear=add(new THREE.ConeGeometry(.44,1.22,40),orange,s*.64,1.04,-.1,head);
+  ear.rotation.z=-s*.17;ear.scale.set(1,1,.46);
+  const inner=add(new THREE.ConeGeometry(.27,.84,32),innerEar,s*.61,.97,.1,head);
+  inner.rotation.z=-s*.17;inner.scale.set(1,1,.3);
+  const innerCream=add(new THREE.ConeGeometry(.14,.5,24),cream,s*.59,.86,.2,head);
+  innerCream.rotation.z=-s*.17;innerCream.scale.set(1,1,.24);
  }
- const band=add(new THREE.TorusGeometry(1.04,.085,18,64,Math.PI),dark,0,.66,-.03);band.rotation.x=.1;
- const body=add(new THREE.CapsuleGeometry(.72,.68,12,32),teal,0,-.82,0);body.scale.set(1,1,.82);
- const belly=add(new THREE.SphereGeometry(.48,32,24),cream,0,-.92,.48);belly.scale.set(.9,1.15,.45);
+ // Tapered jaw / pointed chin under the muzzle.
+ const jaw=add(new THREE.ConeGeometry(.5,.64,40),cream,0,-.54,.2,head);
+ jaw.rotation.z=Math.PI;jaw.scale.set(1.08,1,.72);
+ // Protruding muzzle: cream lower, orange bridge, nose on the tip.
+ const muzzle=add(new THREE.CapsuleGeometry(.27,.44,12,32),cream,0,-.36,.74,head);
+ muzzle.rotation.x=Math.PI/2;muzzle.scale.set(1.22,1,.76);
+ const bridge=add(new THREE.CapsuleGeometry(.2,.42,12,28),orange,0,-.15,.7,head);
+ bridge.rotation.x=Math.PI/2;bridge.scale.set(.92,1,.68);
+ const nose=add(new THREE.SphereGeometry(.15,28,20),dark,0,-.25,1.16,head);
+ nose.scale.set(1.38,.82,.82);
+ add(new THREE.SphereGeometry(.04,14,10),mat(0xffffff,.2,0xffffff),-.06,-.19,1.28,head);
+ const mouth=add(new THREE.TorusGeometry(.17,.022,10,32,Math.PI),dark,0,-.44,1.04,head);
+ mouth.rotation.z=Math.PI;
+ const philtrum=add(new THREE.CylinderGeometry(.018,.018,.13,10),dark,0,-.4,1.1,head);
  for(const s of[-1,1]){
-  const arm=add(new THREE.CapsuleGeometry(.2,.62,10,24),teal,s*.82,-.78,.12);arm.rotation.z=s*.75;
-  add(new THREE.SphereGeometry(.22,24,18),orange,s*1.12,-1.12,.28);
-  const foot=add(new THREE.SphereGeometry(.3,28,20),deep,s*.42,-1.78,.38);foot.scale.set(1.15,.55,1.35);
+  // Big oval eyes: navy outline, cyan iris, pupil, highlight, brow arc.
+  const eye=add(new THREE.SphereGeometry(.135,28,22),dark,s*.38,.14,.85,head);
+  eye.scale.set(.86,1.28,.52);
+  const iris=add(new THREE.SphereGeometry(.068,24,18),cyan,s*.38,.12,.93,head);
+  iris.scale.set(.8,1.22,.42);
+  const pupil=add(new THREE.SphereGeometry(.05,18,14),dark,s*.38,.13,.99,head);
+  pupil.scale.set(.8,1.25,.5);
+  add(new THREE.SphereGeometry(.03,12,10),mat(0xffffff,.15,0xffffff),s*.34,.22,1.02,head);
+  const brow=add(new THREE.TorusGeometry(.17,.032,10,28,Math.PI*.78),dark,s*.39,.42,.86,head);
+  brow.rotation.z=.34;
+  // Blush-free cream cheek patch blending into the muzzle.
+  const cheek=add(new THREE.SphereGeometry(.32,32,24),cream,s*.54,-.44,.48,head);
+  cheek.scale.set(1.05,.68,.55);cheek.rotation.z=s*.35;
  }
- const tail=add(new THREE.CapsuleGeometry(.34,1.05,12,28),orange,1.05,-1.05,-.42);tail.rotation.z=-.85;
- add(new THREE.SphereGeometry(.36,28,20),cream,1.58,-.58,-.42);
+ // Headphones: navy band over the head, cups low on the cheeks, cyan rings.
+ const band=add(new THREE.TorusGeometry(1.07,.09,18,72,Math.PI),navy,0,.2,-.04,head);
+ band.rotation.x=.07;
+ const bandStripe=add(new THREE.TorusGeometry(1.07,.034,12,40,.85),cyan,0,.2,.06,head);
+ bandStripe.rotation.z=1.15;bandStripe.rotation.x=.07;
+ for(const s of[-1,1]){
+  const cushion=add(new THREE.TorusGeometry(.28,.075,16,40),dark,s*.96,-.04,0,head);
+  cushion.rotation.y=Math.PI/2;
+  const cup=add(new THREE.CylinderGeometry(.37,.37,.26,40),navy,s*1.07,-.04,0,head);
+  cup.rotation.z=Math.PI/2;
+  const cap=add(new THREE.SphereGeometry(.36,36,24),navy,s*1.19,-.04,0,head);
+  cap.scale.set(.42,1,1);
+  const ring=add(new THREE.TorusGeometry(.24,.042,16,44),cyan,s*1.27,-.04,0,head);
+  ring.rotation.y=Math.PI/2;
+ }
+ // Hoodie body, smaller than the head, with collar, belly and zipper.
+ const body=add(new THREE.CapsuleGeometry(.66,.62,14,36),teal,0,-1.06,0);body.scale.set(1,1,.8);
+ const collar=add(new THREE.TorusGeometry(.44,.14,16,44),tealDark,0,-.5,.04);
+ collar.rotation.x=Math.PI/2;collar.scale.set(1,.82,1);
+ const belly=add(new THREE.SphereGeometry(.44,36,26),cream,0,-1.2,.42);belly.scale.set(.86,1.12,.42);
+ add(new THREE.CylinderGeometry(.026,.026,.82,12),cyan,0,-1.08,.6);
+ // Left arm down, right arm raised in a wave.
+ const armL=add(new THREE.CapsuleGeometry(.19,.56,12,26),teal,-.8,-1.02,.14);armL.rotation.z=.58;
+ add(new THREE.SphereGeometry(.215,26,20),orange,-1.04,-1.4,.3);
+ const armR=add(new THREE.CapsuleGeometry(.19,.56,12,26),teal,.8,-.82,.14);armR.rotation.z=-1.05;
+ add(new THREE.SphereGeometry(.215,26,20),orange,1.13,-.52,.3);
+ for(const s of[-1,1]){
+  const leg=add(new THREE.CapsuleGeometry(.2,.24,10,24),tealDark,s*.34,-1.8,.08);
+  const foot=add(new THREE.SphereGeometry(.27,30,22),deep,s*.37,-2.04,.34);
+  foot.scale.set(1.12,.52,1.42);
+ }
+ // Bushy tail curving up behind, cream tip.
+ const tailPts=[[.72,-1.58,-.46,.33],[1.1,-1.36,-.52,.39],[1.36,-.98,-.5,.37]];
+ for(const[x,y,z,r]of tailPts)add(new THREE.SphereGeometry(r,32,24),orange,x,y,z);
+ add(new THREE.SphereGeometry(.27,30,22),cream,1.47,-.68,-.46);
  // Nine orbiting dens, one per ecosystem card.
  const orbit=new THREE.Group();orbit.rotation.x=1.18;orbit.rotation.y=.25;scene.add(orbit);
  const ringMat=new THREE.MeshBasicMaterial({color:0x7dd3fc,transparent:true,opacity:.32});
