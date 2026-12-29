@@ -1,0 +1,34 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/og-image.png",
+      "destination": "/api/img?name=og-image.png"
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/api/img?name=favicon.ico"
+    },
+    {
+      "source": "/favicon-16x16.png",
+      "destination": "/api/img?name=favicon-16x16.png"
+    },
+    {
+      "source": "/favicon-32x32.png",
+      "destination": "/api/img?name=favicon-32x32.png"
+    },
+    {
+      "source": "/apple-touch-icon.png",
+      "destination": "/api/img?name=apple-touch-icon.png"
+    },
+    {
+      "source": "/icon-192.png",
+      "destination": "/api/img?name=icon-192.png"
+    },
+    {
+      "source": "/icon-512.png",
+      "destination": "/api/img?name=icon-512.png"
+    }
+  ]
+}
